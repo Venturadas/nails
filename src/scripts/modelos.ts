@@ -1,11 +1,11 @@
 /**
  * CENA DOS MODELOS
- * Cinco unhas em leque com o modelo, o formato e a cor escolhidos. Arrastar gira
+ * Cinco unhas em leque com o modelo e a cor escolhidos. Arrastar gira
  * a mão; trocar uma opção vira as unhas uma a uma, como quem troca a amostra.
  */
 import gsap from 'gsap';
 import { Group, Mesh, type InstancedMesh, type MeshPhysicalMaterial } from 'three';
-import { buscar, esmaltes } from '@/data/catalogo';
+import { buscar, esmaltes, modelos } from '@/data/catalogo';
 import { aoMudarEscolha, lerEscolha } from '@/lib/estado';
 import { criarAcabamento, criarPerolas, descartarAcabamento } from '@/lib/tres-d/acabamentos';
 import { criarEstudio, movimentoReduzido } from '@/lib/tres-d/estudio';
@@ -16,16 +16,16 @@ const GIRO_MAXIMO = 1.15;
 
 export function iniciarModelos(canvas: HTMLCanvasElement) {
   const leque = new Group();
-  leque.position.x = -0.12; // compensa a perspectiva do giro inicial
-  let giroAlvo = -0.22;
+  leque.position.x = -0.06; // compensa a perspectiva do giro inicial
+  let giroAlvo = -0.1;
   let inclinacaoAlvo = 0;
   let arrastando = false;
 
   const estudio = criarEstudio(canvas, {
-    enquadrar: { largura: 4.95, altura: 3 },
+    enquadrar: { largura: 5.5, altura: 3 },
     aCadaQuadro: (tempo, delta) => {
       // Parado, o leque balança devagar para a luz passear pelo acabamento.
-      const balanco = arrastando || movimentoReduzido ? 0 : Math.sin(tempo * 0.6) * 0.16;
+      const balanco = arrastando || movimentoReduzido ? 0 : Math.sin(tempo * 0.6) * 0.14;
       const suavidade = 1 - Math.exp(-7 * delta);
       leque.rotation.y += (giroAlvo + balanco - leque.rotation.y) * suavidade;
       leque.rotation.x += (inclinacaoAlvo - leque.rotation.x) * suavidade;
@@ -42,7 +42,7 @@ export function iniciarModelos(canvas: HTMLCanvasElement) {
     suporte.position.set(lado * 1.0, -0.13 * lado * lado + 0.12, -0.1 * lado * lado);
     suporte.rotation.z = -lado * 0.1;
     suporte.scale.setScalar(tamanho);
-    const malha = new Mesh(geometriaDaUnha(lerEscolha().formato), material);
+    const malha = new Mesh(geometriaDaUnha(buscar(modelos, lerEscolha().modelo).formato), material);
     suporte.add(malha);
     leque.add(suporte);
     return { malha, perolas: undefined as InstancedMesh | undefined };
@@ -51,12 +51,11 @@ export function iniciarModelos(canvas: HTMLCanvasElement) {
 
   /** Veste uma unha com a escolha atual. */
   function vestir(unha: (typeof unhas)[number], indice: number) {
-    const { formato, modelo } = lerEscolha();
+    const { id: modelo, formato } = buscar(modelos, lerEscolha().modelo);
     unha.malha.geometry = geometriaDaUnha(formato);
     unha.malha.material = material;
-    // Espelhar uma sim, outra não evita que manchas e veios pareçam carimbo.
-    const feitoAMao = modelo === 'marmore' || modelo === 'tartaruga';
-    unha.malha.scale.x = feitoAMao && indice % 2 ? -1 : 1;
+    // Espelhar uma sim, outra não evita que os veios do mármore pareçam carimbo.
+    unha.malha.scale.x = modelo === 'marmore' && indice % 2 ? -1 : 1;
     if (unha.perolas) {
       unha.malha.remove(unha.perolas);
       unha.perolas.dispose();

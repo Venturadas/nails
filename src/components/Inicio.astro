@@ -1,36 +1,30 @@
 ---
 /**
- * ABERTURA: um vídeo, a marca, uma frase e um botão.
+ * ABERTURA: o que é, uma frase e o botão, ao lado do vídeo.
  * Para usar outro vídeo, troque os arquivos em public/video/ mantendo os nomes.
  */
-import { site } from '@/config/site';
-
-// O contrário da regra `deitada` do global.css.
-const emPe = '(max-width: 767px), (max-aspect-ratio: 5/4)';
 ---
 
-<section id="inicio" class="relative grid min-h-[calc(100svh-4.5rem)] overflow-hidden">
-  <!-- A imagem de capa aparece enquanto o vídeo carrega (ou no lugar dele). -->
-  <picture class="absolute inset-0">
-    <source media={emPe} srcset="/video/capa-celular.jpg" />
-    <img src="/video/capa.jpg" alt="" width="1920" height="1080" fetchpriority="high" class="h-full w-full object-cover object-top deitada:object-right" />
-  </picture>
-  <video data-video class="absolute inset-0 h-full w-full object-cover object-top deitada:object-right" autoplay muted loop playsinline aria-hidden="true">
-    <source media={emPe} src="/video/abertura-celular.webm" type="video/webm" />
-    <source media={emPe} src="/video/abertura-celular.mp4" type="video/mp4" />
-    <source src="/video/abertura.webm" type="video/webm" />
-    <source src="/video/abertura.mp4" type="video/mp4" />
-  </video>
-
-  <div class="margem relative self-start pt-10 deitada:self-center deitada:pt-0 deitada:pb-16">
-    <h1 class="text-[clamp(2.75rem,13.6vw,6.5rem)] deitada:text-[5.6vw] leading-none">{site.nome}</h1>
-    <p class="mt-3 text-xl font-medium md:text-2xl">Suas unhas, com hora marcada.</p>
-    <a href="#agendar" class="botao mt-6 bg-vinho text-lg text-white focus-visible:outline-vinho md:mt-8">Agendar horário</a>
+<section id="inicio" class="flex flex-col-reverse md:grid md:min-h-[calc(100svh-4.5rem)] md:grid-cols-[1.1fr_1fr]">
+  <div class="margem self-start pt-8 pb-14 md:self-center md:py-12 md:pr-12 lg:pr-20">
+    <h1 class="text-[clamp(2.25rem,11.2vw,2.75rem)] md:text-[clamp(2.25rem,5.2vw,4.75rem)] leading-[1.04]">Unhas lindas,<br />com hora marcada</h1>
+    <p class="mt-4 max-w-[34ch] text-lg text-suave md:mt-7 md:text-xl">Escolha o serviço, veja o valor e agende pelo WhatsApp.</p>
+    <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 md:mt-10">
+      <a href="#agendar" class="botao">Agendar horário</a>
+      <a href="#valores" class="flex min-h-11 items-center underline decoration-framboesa/40 underline-offset-8 hover:decoration-framboesa">Ver valores</a>
+    </div>
   </div>
 
-  <button type="button" data-pausar aria-label="Pausar vídeo" class="absolute right-4 bottom-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white text-vinho">
-    <svg viewBox="0 0 24 24" class="w-5 fill-current" aria-hidden="true">
-      <path data-icone d="M7 5h3v14H7zM14 5h3v14h-3z" />
-    </svg>
-  </button>
+  <div class="relative h-[44svh] overflow-hidden bg-petala md:h-auto">
+    <!-- A capa aparece enquanto o vídeo carrega ou se ele não puder tocar. -->
+    <video data-video class="absolute inset-0 h-full w-full object-cover" poster="/video/capa.jpg" autoplay muted loop playsinline aria-hidden="true">
+      <source src="/video/abertura.webm" type="video/webm" />
+      <source src="/video/abertura.mp4" type="video/mp4" />
+    </video>
+    <button type="button" data-pausar aria-label="Pausar vídeo" class="absolute right-4 bottom-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white/90">
+      <svg viewBox="0 0 24 24" class="w-4 fill-current" aria-hidden="true">
+        <path data-icone d="M7 5h3v14H7zM14 5h3v14h-3z" />
+      </svg>
+    </button>
+  </div>
 </section>

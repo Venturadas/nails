@@ -1,24 +1,23 @@
 ---
-/** Sobre em uma frase e a tabela de serviços com preço. */
+/** Sobre em uma frase e a lista de serviços. Tocar em um serviço já o escolhe. */
 import { servicos } from '@/config/site';
 ---
 
-<section id="valores" class="margem bg-white py-20 md:py-28">
-  <div class="grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.2fr]">
-    <div id="sobre">
-      <h2 class="text-titulo">Serviços e valores</h2>
-      <p class="mt-5 max-w-[34ch] text-lg text-ameixa">
-        Cada cliente tem seu horário reservado, para fazer tudo com calma.
-      </p>
-    </div>
-
-    <ul class="text-xl md:text-2xl">
-      {servicos.map(({ nome, preco }) => (
-        <li class="flex items-baseline justify-between gap-6 border-b-2 border-gelo py-5 first:pt-0 lg:first:pt-3">
-          <span class="font-medium">{nome}</span>
-          <strong class="whitespace-nowrap">{preco}</strong>
-        </li>
-      ))}
-    </ul>
+<section id="valores" class="margem respiro grid gap-x-24 gap-y-10 lg:grid-cols-[1fr_1.25fr]">
+  <div id="sobre">
+    <h2 class="text-titulo">Serviços e valores</h2>
+    <p class="mt-5 max-w-[34ch] text-lg text-suave">Cada cliente tem seu horário reservado, para fazer tudo com calma.</p>
   </div>
+
+  <ul class="border-t border-linha">
+    {servicos.map(({ nome, preco }) => (
+      <li>
+        <a href="#agendar" data-servico={nome} class="group grid min-h-19 grid-cols-[1fr_auto] items-center gap-x-6 border-b border-linha text-lg sm:grid-cols-[1fr_auto_6rem] md:text-xl">
+          <span>{nome}</span>
+          <span class="whitespace-nowrap">{preco}</span>
+          <span class="hidden text-right text-base font-semibold text-framboesa underline-offset-4 group-hover:underline sm:block">Agendar</span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>

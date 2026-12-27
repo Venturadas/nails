@@ -1,5 +1,7 @@
 ---
-/** Agendamento: nome, período e o pedido pronto no WhatsApp. */
+/** Agendamento: serviço, período e nome. O pedido abre pronto no WhatsApp. */
+import { servicos } from '@/config/site';
+
 const periodos = [
   { valor: 'de manhã', nome: 'Manhã' },
   { valor: 'à tarde', nome: 'Tarde' },
@@ -7,36 +9,45 @@ const periodos = [
 ];
 ---
 
-<section id="agendar" class="margem bg-esmalte py-20 text-sobre-esmalte md:py-28">
-  <div class="grid gap-x-20 gap-y-10 lg:grid-cols-2">
-    <div>
-      <h2 class="text-titulo">Agende seu horário</h2>
-      <p data-escolha hidden class="mt-5 text-lg">
-        Sua escolha: <strong><span data-mostra="modelo">Francesinha</span>, <span data-mostra="formato">amendoada</span>, <span data-mostra="cor">Cereja</span></strong>.{' '}
-        <a href="#modelos" class="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4">Trocar</a>
+<section id="agendar" class="margem respiro bg-petala">
+  <form data-pedido class="mx-auto grid max-w-2xl gap-9">
+    <h2 class="text-titulo md:text-center">Agende seu horário</h2>
+
+    <fieldset>
+      <legend class="mb-3 font-semibold">Serviço</legend>
+      <div class="flex flex-wrap gap-2">
+        {servicos.map(({ nome }, i) => (
+          <label class="opcao">
+            <input type="radio" name="servico" value={nome} checked={i === 0} />
+            <span class="etiqueta">{nome}</span>
+          </label>
+        ))}
+      </div>
+      <!-- Só aparece quando ela toca em "Quero esse modelo". -->
+      <p data-resumo hidden class="mt-4">
+        Modelo: <strong></strong>{' '}
+        <button type="button" class="ml-2 min-h-11 cursor-pointer underline underline-offset-4">Remover</button>
       </p>
+    </fieldset>
+
+    <fieldset>
+      <legend class="mb-3 font-semibold">Melhor período</legend>
+      <div class="flex flex-wrap gap-2">
+        {periodos.map(({ valor, nome }, i) => (
+          <label class="opcao">
+            <input type="radio" name="periodo" value={valor} checked={i === 1} />
+            <span class="etiqueta">{nome}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="grid gap-3">
+      <label for="nome" class="font-semibold">Seu nome</label>
+      <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60"
+        class="min-h-14 rounded-2xl border border-[#d9c3c1] bg-white px-5 text-lg" />
     </div>
 
-    <form data-pedido class="grid content-start gap-7">
-      <div class="grid gap-2">
-        <label for="nome" class="text-lg font-semibold">Seu nome</label>
-        <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60"
-          class="min-h-14 rounded-2xl bg-white px-5 text-lg text-vinho" />
-      </div>
-
-      <fieldset>
-        <legend class="mb-2 text-lg font-semibold">Melhor período</legend>
-        <div class="grid grid-cols-3 gap-2">
-          {periodos.map(({ valor, nome }, i) => (
-            <label class="opcao">
-              <input type="radio" name="periodo" value={valor} checked={i === 1} />
-              <span class="grid min-h-13 place-items-center rounded-full border-2 border-current font-medium [:checked+&]:border-white [:checked+&]:bg-white [:checked+&]:text-vinho">{nome}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <button type="submit" class="botao bg-vinho-fundo text-lg text-white focus-visible:outline-sobre-esmalte">Agendar pelo WhatsApp</button>
-    </form>
-  </div>
+    <button type="submit" class="botao text-lg">Agendar pelo WhatsApp</button>
+  </form>
 </section>

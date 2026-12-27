@@ -5,7 +5,7 @@
  */
 export const site = {
   nome: 'nailsDesign',
-  descricao: 'Estúdio de unhas com hora marcada. Veja os valores, escolha seu modelo e agende.',
+  descricao: 'Unhas com hora marcada. Veja os valores, escolha um modelo e agende pelo WhatsApp.',
 
   // Só números, com código do país e DDD. Exemplo: '5511999999999'.
   // Vazio: o WhatsApp abre com a mensagem pronta e a pessoa escolhe o contato.
@@ -18,6 +18,11 @@ export const site = {
   // Endereço como você digitaria no Google Maps.
   // Exemplo: 'Rua das Flores, 100, Centro, São Paulo'. Vazio: espaço reservado.
   endereco: '',
+
+  // Fotos dos trabalhos. Coloque os arquivos em public/fotos/ e liste aqui.
+  // Exemplo: [{ arquivo: 'francesinha.jpg', descricao: 'Francesinha em unha oval' }]
+  // Enquanto estiver vazio, aparecem quadros com o nome da marca.
+  fotos: [] as { arquivo: string; descricao: string }[],
 };
 
 /** Horário de funcionamento. Trocar "00h às 00h" pelos horários reais. */

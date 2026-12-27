@@ -1,9 +1,13 @@
 ---
-/** Rodapé: só a marca e a volta ao início. */
+/** Rodapé e a barra de agendar que acompanha a rolagem no celular. */
 import { site } from '@/config/site';
 ---
 
-<footer class="margem flex items-center justify-between gap-6 bg-vinho-fundo py-8 text-gelo">
-  <p class="font-marca text-2xl">{site.nome}</p>
+<footer class="margem flex items-center justify-between gap-6 py-8 max-md:pb-10">
+  <p class="font-titulo text-2xl font-[450]">{site.nome}</p>
   <a class="flex min-h-11 items-center underline underline-offset-4" href="#inicio">Voltar ao início</a>
 </footer>
+
+<div data-barra class="barra fixed inset-x-0 bottom-0 z-30 border-t border-linha bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden" inert>
+  <a href="#agendar" class="botao w-full">Agendar horário</a>
+</div>

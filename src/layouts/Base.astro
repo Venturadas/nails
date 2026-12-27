@@ -1,8 +1,7 @@
 ---
 /** Estrutura comum da página: cabeçalho do documento, fontes e estilos. */
-import '@fontsource/shrikhand/latin-400.css';
+import '@fontsource-variable/ysabeau/index.css';
 import '@fontsource-variable/hanken-grotesk/index.css';
-import fonteMarca from '@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2?url';
 import '@/styles/global.css';
 import { site } from '@/config/site';
 
@@ -20,10 +19,8 @@ const titulo = `${site.nome} | Unhas com hora marcada`;
     <meta property="og:description" content={site.descricao} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta name="theme-color" content="#d9e5ec" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- A fonte da marca aparece logo na abertura, por isso vem primeiro. -->
-    <link rel="preload" href={fonteMarca} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-vinho focus:px-4 focus:py-3 focus:text-white">

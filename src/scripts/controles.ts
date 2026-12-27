@@ -1,78 +1,92 @@
 /**
  * CONTROLES E AGENDAMENTO
- * Liga os botões de opção da página ao estado e atualiza tudo que depende da
- * escolha: a cor do site, os textos e a mensagem do WhatsApp.
+ * Liga as opções da página ao estado e monta a mensagem do WhatsApp.
  */
-import { buscar, esmaltes, formatos, modelos } from '@/data/catalogo';
+import { buscar, esmaltes, modelos, type Esmalte, type Modelo } from '@/data/catalogo';
 import { linkWhatsApp } from '@/config/site';
-import { aoMudarEscolha, definirEscolha, lerEscolha, type Escolha } from '@/lib/estado';
+import { aoMudarEscolha, definirEscolha, lerEscolha } from '@/lib/estado';
 
 const todos = <T extends Element>(seletor: string) => [...document.querySelectorAll<T>(seletor)];
 
-/** Decide entre texto escuro e claro para a cor escolhida continuar legível. */
-function textoSobre(cor: string): string {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const canal = parseInt(cor.slice(i, i + 2), 16) / 255;
-    return canal <= 0.04045 ? canal / 12.92 : ((canal + 0.055) / 1.055) ** 2.4;
-  });
-  const luminancia = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminancia > 0.22 ? 'var(--color-vinho)' : '#FFFFFF';
-}
-
-function atualizarTela(escolha: Escolha) {
-  const esmalte = buscar(esmaltes, escolha.cor);
-  const formato = buscar(formatos, escolha.formato);
-  const modelo = buscar(modelos, escolha.modelo);
-
-  const raiz = document.documentElement.style;
-  raiz.setProperty('--esmalte', esmalte.cor);
-  raiz.setProperty('--sobre-esmalte', textoSobre(esmalte.cor));
-
-  // O mesmo campo aparece em mais de um lugar; todos precisam concordar.
-  todos<HTMLInputElement>('input[data-campo]').forEach((opcao) => {
-    opcao.checked = escolha[opcao.dataset.campo as keyof Escolha] === opcao.value;
-  });
-
-  const textos: Record<string, string> = {
-    cor: esmalte.nome,
-    formato: formato.nome.toLowerCase(),
-    modelo: modelo.nome,
-  };
-  todos<HTMLElement>('[data-mostra]').forEach((alvo) => {
-    // Só escreve se mudou, para o leitor de tela não repetir a mesma frase.
-    const texto = textos[alvo.dataset.mostra!];
-    if (alvo.textContent !== texto) alvo.textContent = texto;
+/** Marca um input de opção sem disparar o evento de troca. */
+function marcar(nome: string, valor: string) {
+  todos<HTMLInputElement>(`input[name="${nome}"]`).forEach((opcao) => {
+    opcao.checked = opcao.value === valor;
   });
 }
 
-export function iniciarControles() {
-  // Só falamos da unha no pedido se a pessoa mexeu nas opções.
-  let montouUnha = false;
-  todos<HTMLInputElement>('input[data-campo]').forEach((opcao) => {
+function iniciarModelo() {
+  const resumo = document.querySelector<HTMLElement>('[data-resumo]')!;
+
+  todos<HTMLInputElement>('input[name="modelo"]').forEach((opcao) => {
     opcao.addEventListener('change', () => {
-      montouUnha = true;
-      document.querySelector<HTMLElement>('[data-escolha]')!.hidden = false;
-      definirEscolha({ [opcao.dataset.campo!]: opcao.value });
+      // Cada modelo entra já na cor sugerida para ele.
+      const { id, cor } = buscar(modelos, opcao.value);
+      definirEscolha({ modelo: id as Modelo['id'], cor });
     });
   });
-  aoMudarEscolha(atualizarTela);
-  atualizarTela(lerEscolha());
+  todos<HTMLInputElement>('input[name="cor"]').forEach((opcao) => {
+    opcao.addEventListener('change', () => definirEscolha({ cor: opcao.value as Esmalte['id'] }));
+  });
 
-  // O pedido não passa por servidor: vira uma mensagem pronta no WhatsApp.
-  const pedido = document.querySelector<HTMLFormElement>('[data-pedido]');
-  pedido?.addEventListener('submit', (evento) => {
+  aoMudarEscolha(({ cor }) => marcar('cor', cor));
+
+  // O modelo só entra no pedido quando a cliente diz que quer.
+  document.querySelector('[data-quero]')?.addEventListener('click', () => {
+    resumo.hidden = false;
+    escrever();
+    aoMudarEscolha(escrever);
+  });
+  const escrever = () => {
+    const { modelo, cor } = lerEscolha();
+    resumo.querySelector('strong')!.textContent =
+      `${buscar(modelos, modelo).nome}, ${buscar(esmaltes, cor).nome.toLowerCase()}`;
+  };
+  resumo.querySelector('button')?.addEventListener('click', () => { resumo.hidden = true; });
+}
+
+function iniciarPedido() {
+  const pedido = document.querySelector<HTMLFormElement>('[data-pedido]')!;
+  const resumo = document.querySelector<HTMLElement>('[data-resumo]')!;
+
+  // Tocar em um serviço na lista de valores já o deixa marcado no pedido.
+  todos<HTMLAnchorElement>('[data-servico]').forEach((link) => {
+    link.addEventListener('click', () => marcar('servico', link.dataset.servico!));
+  });
+
+  // Não passa por servidor: o pedido vira uma mensagem pronta no WhatsApp.
+  pedido.addEventListener('submit', (evento) => {
     evento.preventDefault();
     const dados = new FormData(pedido);
-    const { cor, formato, modelo } = lerEscolha();
     const nome = String(dados.get('nome') ?? '').trim();
     const mensagem = [
       nome ? `Oi! Aqui é ${nome}.` : 'Oi!',
-      `Quero agendar um horário ${dados.get('periodo')}.`,
-      montouUnha &&
-        `Escolhi no site: ${buscar(modelos, modelo).nome}, formato ${buscar(formatos, formato).nome.toLowerCase()}, cor ${buscar(esmaltes, cor).nome}.`,
+      `Quero agendar: ${dados.get('servico')}, ${dados.get('periodo')}.`,
+      !resumo.hidden && `Gostei deste modelo: ${resumo.querySelector('strong')!.textContent}.`,
     ].filter(Boolean).join(' ');
     window.open(linkWhatsApp(mensagem), '_blank', 'noopener');
   });
+}
+
+/** Barra de agendar do celular: some onde já existe outro botão principal na tela. */
+function iniciarBarra() {
+  const barra = document.querySelector<HTMLElement>('[data-barra]')!;
+  const visiveis = new Set<Element>();
+  const vigia = new IntersectionObserver((entradas) => {
+    entradas.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) visiveis.add(target);
+      else visiveis.delete(target);
+    });
+    barra.toggleAttribute('data-visivel', visiveis.size === 0);
+    barra.inert = visiveis.size > 0;
+  });
+  todos('#inicio, [data-quero], #agendar').forEach((secao) => vigia.observe(secao));
+}
+
+export function iniciarControles() {
+  iniciarModelo();
+  iniciarPedido();
+  iniciarBarra();
 
   // Menu do celular: fecha sozinho ao escolher um destino.
   const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');

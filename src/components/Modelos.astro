@@ -1,65 +1,52 @@
 ---
-/** Modelos em 3D: três escolhas simples (modelo, formato e cor) e a prévia. */
-import { esmaltes, formatos, modelos } from '@/data/catalogo';
-import { caminhoSvg } from '@/lib/contorno';
+/** Modelos em 3D: a cliente toca em uma foto e vê as unhas girando ao lado. */
+import { esmaltes, modelos } from '@/data/catalogo';
 ---
 
-<section id="modelos" class="margem bg-vinho-fundo py-20 text-gelo md:py-24">
-  <h2 class="text-titulo">Monte a sua unha</h2>
+<section id="modelos" class="respiro bg-nevoa">
+  <div class="margem">
+    <h2 class="text-titulo">Escolha um modelo</h2>
 
-  <div class="mt-6 flex flex-col gap-x-14 gap-y-8 lg:mt-8 lg:grid lg:items-center lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-    <!-- No celular a prévia fica presa no topo: dá para ver a unha mudando. -->
-    <div data-palco class="sticky top-18 z-10 h-[58vw] max-h-[38dvh] min-h-48 bg-vinho-fundo lg:relative lg:top-0 lg:h-[34rem] lg:max-h-none">
-      <canvas
-        tabindex="0"
-        class="h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
-        role="img"
-        aria-label="Prévia das unhas em 3D. Arraste ou use as setas do teclado para girar"
-      ></canvas>
-      <p class="aviso-3d absolute inset-0 place-items-center text-center">A prévia em 3D não abriu, mas você pode escolher e agendar.</p>
-    </div>
+    <div class="mt-8 flex flex-col gap-8 lg:mt-12 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch lg:gap-12">
+      <!-- No celular a prévia fica presa no topo: dá para ver a unha mudando. -->
+      <div data-palco class="sticky top-18 z-10 -mx-5 h-[60vw] max-h-[38dvh] min-h-52 bg-nevoa sm:mx-0 lg:relative lg:top-0 lg:h-auto lg:max-h-none lg:min-h-[34rem] lg:rounded-3xl lg:bg-petala">
+        <canvas
+          tabindex="0"
+          class="absolute inset-0 h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
+          role="img"
+          aria-label="Prévia das unhas em 3D. Arraste ou use as setas do teclado para girar"
+        ></canvas>
+        <p class="aviso-3d absolute inset-0 place-items-center p-6 text-center">A prévia em 3D não abriu, mas você pode escolher e agendar.</p>
+      </div>
 
-    <div class="grid gap-8">
-      <fieldset>
-        <legend class="mb-3 text-lg font-semibold">Modelo</legend>
-        <div class="grid grid-cols-2 gap-2">
-          {modelos.map(({ id, nome }, i) => (
-            <label class="opcao">
-              <input type="radio" name="modelo" value={id} data-campo="modelo" checked={i === 0} />
-              <span class="grid min-h-12 place-items-center rounded-full border-2 border-gelo/35 px-3 font-medium transition-colors hover:border-gelo [:checked+&]:border-gelo [:checked+&]:bg-gelo [:checked+&]:text-vinho">{nome}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div class="grid content-between gap-8">
+        <fieldset>
+          <legend class="sr-only">Modelo</legend>
+          <div class="grid grid-cols-4 gap-x-2 gap-y-5 sm:gap-x-3">
+            {modelos.map(({ id, nome }, i) => (
+              <label class="opcao text-center text-[0.8125rem] leading-tight sm:text-sm">
+                <input type="radio" name="modelo" value={id} checked={i === 0} />
+                <img src={`/modelos/${id}.webp`} alt="" width="320" height="400" loading="lazy" class="w-full rounded-2xl ring-framboesa ring-offset-3 ring-offset-nevoa [:checked+&]:ring-2" />
+                <span class="mt-2.5 block [:checked~&]:font-semibold">{nome}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      <fieldset>
-        <legend class="mb-3 text-lg font-semibold">Formato</legend>
-        <div class="grid max-w-md grid-cols-5">
-          {formatos.map(({ id, nome, comprimento }) => (
-            <label class="opcao grid justify-items-center gap-2 py-1 text-xs sm:text-sm">
-              <input type="radio" name="formato" value={id} data-campo="formato" checked={id === 'amendoada'} />
-              <svg viewBox={`-4 -4 108 ${comprimento * 100 + 8}`} class="h-14 self-end fill-transparent stroke-current stroke-[6] [:checked+&]:fill-current" aria-hidden="true">
-                <path d={caminhoSvg(id)} />
-              </svg>
-              <span class="underline-offset-4 [:checked+svg+&]:font-bold [:checked+svg+&]:underline">{nome}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+        <fieldset>
+          <legend class="mb-2">Cor</legend>
+          <div class="-ml-1.5 flex">
+            {esmaltes.map(({ id, nome, cor }) => (
+              <label class="opcao grid h-11 w-[min(2.75rem,12.5vw)] place-items-center" title={nome}>
+                <input type="radio" name="cor" value={id} checked={id === modelos[0].cor} aria-label={nome} />
+                <span class="size-7 rounded-full border border-tinta/15 ring-framboesa ring-offset-3 ring-offset-nevoa [:checked+&]:ring-2" style={`background:${cor}`}></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      <fieldset>
-        <legend class="mb-3 text-lg font-semibold">Cor: <span data-mostra="cor">{esmaltes[0].nome}</span></legend>
-        <div class="flex max-w-md justify-between">
-          {esmaltes.map(({ id, nome, cor }, i) => (
-            <label class="opcao grid h-11 flex-1 place-items-center" title={nome}>
-              <input type="radio" name="cor" value={id} data-campo="cor" checked={i === 0} aria-label={nome} />
-              <span class="size-8 rounded-full border-2 border-gelo/35 [:checked+&]:border-vinho-fundo [:checked+&]:ring-3 [:checked+&]:ring-gelo" style={`background:${cor}`}></span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <a href="#agendar" class="botao justify-self-stretch bg-gelo text-lg text-vinho focus-visible:outline-gelo">Quero essa</a>
+        <a href="#agendar" data-quero class="botao">Quero esse modelo</a>
+      </div>
     </div>
   </div>
 </section>

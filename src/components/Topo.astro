@@ -1,8 +1,5 @@
 ---
-/**
- * Menu do topo. No computador: marca, links e o botão de agendar.
- * No celular: marca, botão e um <details> com os links, sem JavaScript.
- */
+/** Menu do topo. No celular os links ficam em um <details>, sem JavaScript. */
 import { site } from '@/config/site';
 
 const links = [
@@ -13,30 +10,27 @@ const links = [
 ];
 ---
 
-<header class="margem sticky top-0 z-40 grid h-18 grid-cols-[1fr_auto] items-center gap-3 bg-gelo md:grid-cols-[1fr_auto_1fr]">
-  <a href="#inicio" class="flex min-h-11 items-center justify-self-start font-marca text-[clamp(1.25rem,6vw,1.5rem)]">{site.nome}</a>
+<header class="margem sticky top-0 z-40 flex h-18 items-center justify-between bg-white">
+  <a href="#inicio" class="flex min-h-11 items-center font-titulo text-[1.75rem] font-[450]">{site.nome}</a>
 
-  <nav aria-label="Principal" class="hidden gap-6 md:flex lg:gap-9">
+  <nav aria-label="Principal" class="hidden items-center gap-8 md:flex">
     {links.map(({ nome, destino }) => (
-      <a href={destino} class="flex min-h-11 items-center font-medium underline-offset-8 hover:underline">{nome}</a>
+      <a href={destino} class="flex min-h-11 items-center transition-colors hover:text-framboesa">{nome}</a>
     ))}
+    <a href="#agendar" class="botao ml-2 min-h-11 px-6 py-2">Agendar</a>
   </nav>
 
-  <div class="flex items-center gap-2 justify-self-end md:gap-4">
-    <a href="#agendar" class="flex min-h-11 items-center rounded-full bg-vinho px-4 font-semibold text-white focus-visible:outline-vinho sm:px-6">Agendar</a>
-
-    <details data-menu class="group md:hidden">
-      <summary class="grid size-11 cursor-pointer list-none place-items-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
-        <svg viewBox="0 0 24 24" class="w-7 fill-none stroke-current stroke-2" stroke-linecap="round" aria-hidden="true">
-          <path class="group-open:hidden" d="M4 8h16M4 16h16" />
-          <path class="hidden group-open:block" d="M6 6l12 12M18 6 6 18" />
-        </svg>
-      </summary>
-      <nav aria-label="Principal" class="margem absolute inset-x-0 top-18 grid bg-gelo pb-6 shadow-[0_24px_32px_-20px_rgb(58_10_24/0.35)]">
-        {links.map(({ nome, destino }) => (
-          <a href={destino} class="flex min-h-14 items-center text-xl font-medium">{nome}</a>
-        ))}
-      </nav>
-    </details>
-  </div>
+  <details data-menu class="group md:hidden">
+    <summary class="-mr-2 grid size-11 cursor-pointer list-none place-items-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
+      <svg viewBox="0 0 24 24" class="w-7 fill-none stroke-current stroke-[1.5]" stroke-linecap="round" aria-hidden="true">
+        <path class="group-open:hidden" d="M4 8.5h16M4 15.5h16" />
+        <path class="hidden group-open:block" d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </summary>
+    <nav aria-label="Principal" class="margem absolute inset-x-0 top-18 grid border-b border-linha bg-white pb-5">
+      {links.map(({ nome, destino }) => (
+        <a href={destino} class="flex min-h-14 items-center text-xl">{nome}</a>
+      ))}
+    </nav>
+  </details>
 </header>

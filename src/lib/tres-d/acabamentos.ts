@@ -8,10 +8,9 @@ import {
   SRGBColorSpace,
 } from 'three';
 import type { Modelo } from '@/data/catalogo';
-import type { IdFormato } from '@/lib/contorno';
-import { pontoNaUnha } from './geometria';
+import { pontoNaUnha, type IdFormato } from './geometria';
 
-export type IdAcabamento = Modelo['id'] | 'lisa' | 'natural';
+type IdAcabamento = Modelo['id'];
 type Pincel = CanvasRenderingContext2D;
 
 const L = 384;
@@ -118,26 +117,6 @@ const desenhos: Partial<Record<IdAcabamento, (p: Pincel, cor: string) => void>> 
     p.globalAlpha = 1;
   },
 
-  tartaruga(p, cor) {
-    preencher(p, misturar(cor, '#C97A2C', 0.62));
-    const sorteio = sorteador(7);
-    // Três passadas, da mais clara à mais escura, imitam camadas translúcidas.
-    for (const [tom, raioMax, opacidade] of [['#8A4413', 96, 0.55], ['#4A1D0C', 78, 0.7], ['#1F0A08', 52, 0.85]] as const) {
-      p.filter = 'blur(7px)';
-      p.fillStyle = tom;
-      p.globalAlpha = opacidade;
-      for (let i = 0; i < 17; i++) {
-        const x = sorteio(0, L);
-        const y = sorteio(0, A);
-        p.beginPath();
-        p.ellipse(x, y, sorteio(18, raioMax), sorteio(14, raioMax * 0.7), sorteio(0, 3), 0, 7);
-        p.fill();
-      }
-    }
-    p.filter = 'none';
-    p.globalAlpha = 1;
-  },
-
   glitter(p, cor) {
     preencher(p, cor);
     flocos(p, (tom) => misturar(cor, tom() > 0.3 ? '#FFFFFF' : '#2E0714', tom(0, 0.6)));
@@ -181,16 +160,11 @@ export function criarAcabamento(id: IdAcabamento, cor: string): MeshPhysicalMate
   }
 
   switch (id) {
-    case 'natural': // unha sem esmalte: fosca e sem selante
-      material.color.set('#E3BFB1');
-      material.roughness = 0.55;
-      material.clearcoat = 0;
-      break;
     case 'cromada':
-      material.color.set(misturar(cor, '#FFFFFF', 0.28));
+      material.color.set(misturar(cor, '#FFFFFF', 0.45));
       material.metalness = 1;
-      material.roughness = 0.07;
-      material.iridescence = 0.45;
+      material.roughness = 0.12;
+      material.iridescence = 0.3;
       material.iridescenceIOR = 1.6;
       break;
     case 'olho-de-gato':

@@ -32,6 +32,3 @@ iniciarVideo();
 aoAproximar('[data-palco]', async (raiz) => {
   (await import('./modelos')).iniciarModelos(raiz.querySelector('canvas')!);
 });
-aoAproximar('[data-resultados]', async (raiz) => {
-  (await import('./resultados')).iniciarResultados(raiz);
-});

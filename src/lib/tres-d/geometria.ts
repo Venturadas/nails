@@ -1,10 +1,38 @@
 /**
  * MALHA DA UNHA
- * Transforma o contorno 2D em uma "casquinha" 3D: curva de um lado ao outro,
+ * Descreve a silhueta de cada formato e a transforma em uma "casquinha" 3D: curva de um lado ao outro,
  * arqueada no comprimento e levemente gordinha, como esmalte em gel.
  */
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
-import { comprimentos, larguraEm, type IdFormato } from '@/lib/contorno';
+
+export type IdFormato = 'quadrada' | 'oval' | 'amendoada' | 'bailarina' | 'stiletto';
+
+const comprimentos: Record<IdFormato, number> = {
+  quadrada: 1.7,
+  oval: 1.75,
+  amendoada: 1.95,
+  bailarina: 2.1,
+  stiletto: 2.3,
+};
+
+/** Como a ponta afina. `t` vai de 0 (início da ponta) a 1 (extremidade). */
+const pontas: Record<IdFormato, { inicio: number; largura: (t: number) => number }> = {
+  quadrada: { inicio: 0.4, largura: (t) => (1 - 0.06 * t) * (1 - t ** 22) ** 0.5 },
+  oval: { inicio: 0.48, largura: (t) => (1 - t ** 2.2) ** 0.5 },
+  amendoada: { inicio: 0.3, largura: (t) => (1 - t ** 1.9) ** 0.72 },
+  bailarina: { inicio: 0.32, largura: (t) => (1 - 0.46 * t ** 1.2) * (1 - t ** 24) ** 0.5 },
+  stiletto: { inicio: 0.24, largura: (t) => (1 - t ** 1.45) ** 0.95 },
+};
+
+/** Largura relativa (0 a 1) na altura `s`, de 0 (cutícula) a 1 (ponta). */
+function larguraEm(formato: IdFormato, s: number): number {
+  const cuticula = 0.44 / comprimentos[formato];
+  if (s < cuticula) return Math.sqrt(Math.max(0, 1 - (1 - s / cuticula) ** 2));
+
+  const { inicio, largura } = pontas[formato];
+  if (s <= inicio) return 1;
+  return largura(Math.min(1, (s - inicio) / (1 - inicio)));
+}
 
 const RAIO_CURVA = 0.62; // quanto menor, mais a unha abraça o dedo
 const ESPESSURA = 0.075;

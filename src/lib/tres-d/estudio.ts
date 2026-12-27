@@ -45,7 +45,7 @@ function criarAmbiente(renderer: WebGLRenderer): Texture {
   painel(3.2, [0, 9, 2], [9, 4, 0.1]);
   // Painéis escuros: sem sombra para refletir, o metal pareceria plástico.
   painel(0.32, [1.4, -1, 8], [2.6, 5, 0.1]);
-  painel(0.02, [-8, 0, 1], [3, 9, 0.1]);
+  painel(0.2, [-8, 0, 1], [3, 9, 0.1]);
   painel(0.05, [0, -8, 2], [12, 6, 0.1]);
 
   const gerador = new PMREMGenerator(renderer);

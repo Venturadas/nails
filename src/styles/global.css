@@ -1,39 +1,22 @@
 @import 'tailwindcss';
 
-/* Tela deitada (computador, tablet na horizontal): o texto fica ao lado do vídeo.
-   Em pé, o texto fica em cima. A mesma regra escolhe o arquivo em Inicio.astro. */
-@custom-variant deitada (@media (min-width: 768px) and (min-aspect-ratio: 5/4));
-
 /* ---------------------------------------------------------------------------
-   TOKENS: viram classes do Tailwind (bg-gelo, text-vinho, font-marca...).
-   A paleta é fixa e discreta; quem dá cor ao site é o esmalte escolhido.
+   TOKENS: viram classes do Tailwind (bg-nevoa, text-tinta, font-titulo...).
+   Quase tudo é branco. O framboesa aparece só onde é para clicar.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-gelo: #d9e5ec;
-  --color-goiaba: #f2677a;
-  --color-vinho: #3a0a18;
-  --color-vinho-fundo: #2a0611;
-  --color-ameixa: #6d4350;
-  --color-esmalte: var(--esmalte);
-  --color-sobre-esmalte: var(--sobre-esmalte);
+  --color-nevoa: #fbf4f3;
+  --color-petala: #f6e6e4; /* o mesmo tom do fundo do vídeo */
+  --color-linha: #ecdcda;
+  --color-framboesa: #a63d55;
+  --color-tinta: #33191f;
+  --color-suave: #765c62;
 
-  --font-marca: 'Shrikhand', 'Arial Black', sans-serif;
+  --font-titulo: 'Ysabeau Variable', 'Gill Sans', sans-serif;
   --font-texto: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
-  --text-titulo: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
-  --text-titulo--line-height: 1.04;
-}
-
-/* Registrar a variável como cor permite animar a troca de esmalte. */
-@property --esmalte {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #b5122e;
-}
-
-:root {
-  --sobre-esmalte: #ffffff;
-  transition: --esmalte 0.5s ease;
+  --text-titulo: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+  --text-titulo--line-height: 1.1;
 }
 
 @layer base {
@@ -42,37 +25,46 @@
     scroll-padding-top: 4.5rem;
   }
   body {
-    @apply bg-gelo font-texto text-vinho antialiased;
+    @apply bg-white font-texto text-tinta antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
   }
-  h1, h2, h3 {
-    @apply font-marca text-balance;
-    font-weight: 400;
+  h1, h2 {
+    @apply font-titulo text-balance;
+    font-weight: 350;
+    letter-spacing: -0.01em;
   }
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 2px solid var(--color-framboesa);
     outline-offset: 3px;
   }
 }
 
-/* Margens laterais iguais em todas as seções. */
+/* Margens laterais iguais em todas as seções, com largura máxima no centro. */
 @utility margem {
-  padding-inline: clamp(1.25rem, 4.5vw, 5rem);
+  padding-inline: max(1.25rem, 5vw, (100vw - 80rem) / 2);
+}
+@utility respiro {
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
 @utility botao {
   display: inline-flex;
-  min-height: 3.25rem;
+  min-height: 3.375rem;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  padding: 0.75rem 1.75rem;
-  font-weight: 650;
+  background: var(--color-framboesa);
+  color: #fff;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  &:hover {
+    background: #8c2f46;
+  }
   &:active {
-    transform: translateY(2px) scale(0.985);
+    transform: scale(0.98);
   }
 }
 
@@ -91,9 +83,27 @@
   cursor: pointer;
 }
 .opcao:has(:focus-visible) {
-  outline: 3px solid currentColor;
-  outline-offset: 2px;
-  border-radius: 0.5rem;
+  outline: 2px solid var(--color-framboesa);
+  outline-offset: 3px;
+  border-radius: 1rem;
+}
+.etiqueta {
+  display: grid;
+  min-height: 2.875rem;
+  place-items: center;
+  border: 1px solid #d9c3c1;
+  border-radius: 999px;
+  background: #fff;
+  padding-inline: 1.25rem;
+  transition: border-color 0.2s ease;
+}
+.opcao:hover .etiqueta {
+  border-color: var(--color-framboesa);
+}
+.opcao :checked + .etiqueta {
+  border-color: var(--color-framboesa);
+  background: var(--color-framboesa);
+  color: #fff;
 }
 
 /* Aviso no lugar do 3D, só para navegadores sem WebGL. */
@@ -103,32 +113,14 @@
 [data-cena='indisponivel'] .aviso-3d {
   display: grid;
 }
-/* Sem 3D, some também o que só serve para mexer nele. */
-[data-cena='indisponivel'] :is(.divisor, .linha-divisor) {
-  display: none;
-}
 
-/* Divisor do antes e depois: o input cobre o palco inteiro e fica invisível. */
-.divisor {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  /* Sem isto o iPhone ignora o tamanho do pegador logo abaixo. */
-  appearance: none;
-  cursor: ew-resize;
-  touch-action: pan-y;
+/* Barra de agendar do celular. */
+.barra {
+  transform: translateY(110%);
+  transition: transform 0.35s ease;
 }
-.divisor::-webkit-slider-thumb {
-  appearance: none;
-  width: 3.5rem;
-  height: 40rem;
-}
-.divisor:focus-visible + .linha-divisor > span {
-  outline: 3px solid var(--color-vinho);
-  outline-offset: 3px;
+.barra[data-visivel] {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

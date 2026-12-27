@@ -6,13 +6,14 @@ Site de uma página para uma empreendedora de unhas, com hora marcada.
 
 | Seção | O que tem |
 | --- | --- |
-| Início | Vídeo, marca, uma frase e o botão de agendar. |
-| Serviços e valores | Lista de serviços com preço. |
-| Monte a sua unha | Prévia em 3D: 8 modelos, 5 formatos e 8 cores. |
-| Antes e depois | Divisor de arrastar (simulação em 3D). |
+| Início | Uma frase, o botão de agendar e o vídeo. |
+| Serviços e valores | Lista de serviços com preço. Tocar em um já o deixa escolhido no pedido. |
+| Escolha um modelo | 8 modelos com miniatura, 7 cores e prévia em 3D. |
+| Resultados | Fotos dos trabalhos, Instagram e TikTok. |
 | Horário e local | Dias, horários e mapa do Google. |
-| Redes | Instagram e TikTok. |
-| Agendar | Nome e período, com o pedido pronto no WhatsApp. |
+| Agendar | Serviço, período e nome, com o pedido pronto no WhatsApp. |
+
+No celular, um botão "Agendar horário" acompanha a rolagem.
 
 ## Antes de divulgar
 
@@ -20,9 +21,12 @@ Preencha em `src/config/site.ts`: WhatsApp, Instagram, TikTok, endereço, horár
 (hoje "00h às 00h") e preços (hoje "R$ 00"). Com o endereço preenchido, o mapa do
 Google aparece sozinho no lugar do espaço reservado.
 
-**Trocar o vídeo:** substitua os arquivos de `public/video/` mantendo os nomes. Há
-uma versão deitada e uma em pé (`-celular`), cada uma em `.mp4`, `.webm` e uma capa
-`.jpg`.
+**Fotos dos trabalhos:** coloque os arquivos em `public/fotos/` e liste em `fotos`, no
+mesmo `src/config/site.ts`. Enquanto a lista estiver vazia, aparecem quadros com o
+nome da marca.
+
+**Trocar o vídeo:** substitua `abertura.mp4`, `abertura.webm` e `capa.jpg` em
+`public/video/`, mantendo os nomes. O formato ideal é em pé (4:5).
 
 ## Tecnologias
 
@@ -46,9 +50,8 @@ npm run build    # gera a versão final em dist/
 
 | Quero mudar | Arquivo |
 | --- | --- |
-| Contatos, endereço, horários e preços | `src/config/site.ts` |
-| Cores, formatos e modelos | `src/data/catalogo.ts` |
-| Antes e depois | `src/data/resultados.ts` |
+| Contatos, endereço, horários, preços e fotos | `src/config/site.ts` |
+| Cores e modelos (as miniaturas ficam em `public/modelos/`) | `src/data/catalogo.ts` |
 | Textos das seções | `src/components/` |
 | Paleta e fontes | `src/styles/global.css` |
 | Desenho de cada modelo 3D | `src/lib/tres-d/acabamentos.ts` |
@@ -58,8 +61,8 @@ npm run build    # gera a versão final em dist/
 ```
 src/
   config/       dados do negócio
-  data/         listas do catálogo e dos resultados
-  lib/          estado compartilhado e contorno da unha
+  data/         lista de modelos e cores
+  lib/          estado compartilhado
   lib/tres-d/   malha, luz e materiais das unhas
   scripts/      comportamento de cada seção
   components/   HTML de cada seção
