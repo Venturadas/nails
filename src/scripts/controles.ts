@@ -37,7 +37,6 @@ function atualizarTela(escolha: Escolha) {
     cor: esmalte.nome,
     formato: formato.nome.toLowerCase(),
     modelo: modelo.nome,
-    'modelo-texto': modelo.texto,
   };
   todos<HTMLElement>('[data-mostra]').forEach((alvo) => {
     // Só escreve se mudou, para o leitor de tela não repetir a mesma frase.
@@ -47,8 +46,14 @@ function atualizarTela(escolha: Escolha) {
 }
 
 export function iniciarControles() {
+  // Só falamos da unha no pedido se a pessoa mexeu nas opções.
+  let montouUnha = false;
   todos<HTMLInputElement>('input[data-campo]').forEach((opcao) => {
-    opcao.addEventListener('change', () => definirEscolha({ [opcao.dataset.campo!]: opcao.value }));
+    opcao.addEventListener('change', () => {
+      montouUnha = true;
+      document.querySelector<HTMLElement>('[data-escolha]')!.hidden = false;
+      definirEscolha({ [opcao.dataset.campo!]: opcao.value });
+    });
   });
   aoMudarEscolha(atualizarTela);
   atualizarTela(lerEscolha());
@@ -62,9 +67,10 @@ export function iniciarControles() {
     const nome = String(dados.get('nome') ?? '').trim();
     const mensagem = [
       nome ? `Oi! Aqui é ${nome}.` : 'Oi!',
-      `Montei uma unha no site: ${buscar(modelos, modelo).nome}, formato ${buscar(formatos, formato).nome.toLowerCase()}, na cor ${buscar(esmaltes, cor).nome}.`,
-      `Prefiro ser atendida ${dados.get('periodo')}. Quais horários você tem?`,
-    ].join(' ');
+      `Quero agendar um horário ${dados.get('periodo')}.`,
+      montouUnha &&
+        `Escolhi no site: ${buscar(modelos, modelo).nome}, formato ${buscar(formatos, formato).nome.toLowerCase()}, cor ${buscar(esmaltes, cor).nome}.`,
+    ].filter(Boolean).join(' ');
     window.open(linkWhatsApp(mensagem), '_blank', 'noopener');
   });
 

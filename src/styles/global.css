@@ -1,12 +1,16 @@
 @import 'tailwindcss';
 
+/* Tela deitada (computador, tablet na horizontal): o texto fica ao lado do vídeo.
+   Em pé, o texto fica em cima. A mesma regra escolhe o arquivo em Inicio.astro. */
+@custom-variant deitada (@media (min-width: 768px) and (min-aspect-ratio: 5/4));
+
 /* ---------------------------------------------------------------------------
    TOKENS: viram classes do Tailwind (bg-gelo, text-vinho, font-marca...).
    A paleta é fixa e discreta; quem dá cor ao site é o esmalte escolhido.
 --------------------------------------------------------------------------- */
 @theme {
   --color-gelo: #d9e5ec;
-  --color-neblina: #f3f7f9;
+  --color-goiaba: #f2677a;
   --color-vinho: #3a0a18;
   --color-vinho-fundo: #2a0611;
   --color-ameixa: #6d4350;
@@ -16,7 +20,7 @@
   --font-marca: 'Shrikhand', 'Arial Black', sans-serif;
   --font-texto: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
-  --text-titulo: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  --text-titulo: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
   --text-titulo--line-height: 1.04;
 }
 
@@ -25,11 +29,6 @@
   syntax: '<color>';
   inherits: true;
   initial-value: #b5122e;
-}
-@property --abertura {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
 }
 
 :root {
@@ -40,7 +39,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 4.5rem;
   }
   body {
     @apply bg-gelo font-texto text-vinho antialiased;
@@ -67,8 +66,7 @@
   min-height: 3.25rem;
   align-items: center;
   justify-content: center;
-  /* Cantos de cima mais redondos: a silhueta de uma unha quadrada. */
-  border-radius: 1.5rem 1.5rem 0.625rem 0.625rem;
+  border-radius: 999px;
   padding: 0.75rem 1.75rem;
   font-weight: 650;
   cursor: pointer;
@@ -98,51 +96,7 @@
   border-radius: 0.5rem;
 }
 
-/* Amostra de esmalte em formato de unha; a escolhida sobe como um dedo levantado. */
-.amostra span {
-  display: block;
-  width: 100%;
-  height: 3.25rem;
-  border-radius: 50% 50% 38% 38% / 42% 42% 22% 22%;
-  background:
-    linear-gradient(100deg, transparent 22%, rgb(255 255 255 / 0.55) 27% 33%, transparent 40%) no-repeat 0 0 / 100% 78%,
-    var(--cor);
-  box-shadow: inset 0 0 0 1px rgb(58 10 24 / 0.16);
-  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-.amostra:has(:checked) span {
-  transform: translateY(-0.5rem);
-}
-.amostra::after {
-  content: '';
-  position: absolute;
-  inset: auto 25% -0.5rem;
-  height: 3px;
-  border-radius: 3px;
-  background: currentColor;
-  opacity: 0;
-}
-.amostra:has(:checked)::after {
-  opacity: 1;
-}
-
-/* ---------------------------------------------------------------------------
-   CENAS 3D: enquanto o 3D não chega (ou se não houver WebGL), aparece a versão
-   estática que já veio no HTML.
---------------------------------------------------------------------------- */
-[data-inicio] canvas {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  /* Rolagem vertical continua livre; o gesto horizontal pinta. */
-  touch-action: pan-y;
-}
-[data-inicio][data-cena='pronta'] canvas {
-  opacity: 1;
-}
-/* Some de uma vez: com as duas versões visíveis a palavra apareceria dobrada. */
-[data-inicio][data-cena='pronta'] .estatica {
-  visibility: hidden;
-}
+/* Aviso no lugar do 3D, só para navegadores sem WebGL. */
 .aviso-3d {
   display: none;
 }
@@ -150,24 +104,8 @@
   display: grid;
 }
 /* Sem 3D, some também o que só serve para mexer nele. */
-[data-cena='indisponivel'] :is(.divisor, .linha-divisor),
-#inicio:has([data-cena='indisponivel']) [data-pintar-todas] {
+[data-cena='indisponivel'] :is(.divisor, .linha-divisor) {
   display: none;
-}
-
-/* Camadas da unha: --abertura (0 a 1) afasta uma da outra. */
-.pilha {
-  perspective: 1400px;
-}
-.pilha svg {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 42%;
-  overflow: visible;
-  filter: drop-shadow(0 14px 14px rgb(58 10 24 / 0.13));
-  transform: rotateX(54deg) rotateZ(-24deg)
-    translateZ(calc((var(--n) - 1.5) * (1rem + var(--abertura) * clamp(4.5rem, 9vw, 7.5rem))));
 }
 
 /* Divisor do antes e depois: o input cobre o palco inteiro e fica invisível. */

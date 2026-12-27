@@ -21,15 +21,7 @@ const DEDOS = [
 const DESGASTE = [0.94, 1.03, 0.9, 1];
 
 export function iniciarResultados(raiz: HTMLElement) {
-  // Os textos trocam mesmo sem 3D, por isso ficam antes da criação da cena.
   const opcoes = [...raiz.querySelectorAll<HTMLInputElement>('input[name="resultado"]')];
-  const mostrarTexto = (id: string) => {
-    raiz.querySelectorAll<HTMLElement>('[data-resultado-texto]').forEach((texto) => {
-      texto.hidden = texto.dataset.resultadoTexto !== id;
-    });
-  };
-  opcoes.forEach((opcao) => opcao.addEventListener('change', () => mostrarTexto(opcao.value)));
-
   const canvas = raiz.querySelector('canvas')!;
   const divisor = raiz.querySelector<HTMLInputElement>('[data-divisor]')!;
   const antes = new Group();

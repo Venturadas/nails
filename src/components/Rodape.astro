@@ -1,14 +1,9 @@
 ---
-/** Rodapé: marca, rede social (se configurada) e volta ao início. */
+/** Rodapé: só a marca e a volta ao início. */
 import { site } from '@/config/site';
 ---
 
-<footer class="margem flex flex-wrap items-center justify-between gap-6 bg-vinho-fundo py-10 text-gelo">
-  <p class="font-marca text-3xl">{site.nome}</p>
-  <div class="flex gap-8">
-    {site.instagram && (
-      <a class="flex min-h-11 items-center underline underline-offset-4" href={`https://www.instagram.com/${site.instagram}`}>Instagram</a>
-    )}
-    <a class="flex min-h-11 items-center underline underline-offset-4" href="#inicio">Voltar ao início</a>
-  </div>
+<footer class="margem flex items-center justify-between gap-6 bg-vinho-fundo py-8 text-gelo">
+  <p class="font-marca text-2xl">{site.nome}</p>
+  <a class="flex min-h-11 items-center underline underline-offset-4" href="#inicio">Voltar ao início</a>
 </footer>

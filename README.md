@@ -1,28 +1,35 @@
 # nailsDesign
 
-Site de uma página para uma empreendedora de unhas. Sem fotos: tudo que aparece é
-desenhado por código, em 3D ou SVG.
+Site de uma página para uma empreendedora de unhas, com hora marcada.
 
-## Plano
+## Seções
 
-| Seção | O que a visitante faz |
+| Seção | O que tem |
 | --- | --- |
-| Início | Cinco unhas soletram "nails". Ela escolhe um esmalte e pinta com o pincel. |
-| Sobre | Vê as quatro camadas de uma unha se abrirem ao rolar a página. |
-| Catálogo 3D | Combina 8 modelos, 5 formatos e 8 esmaltes e gira o resultado. |
-| Resultados | Arrasta o divisor entre antes e depois (simulação, não foto). |
-| Agendar | Envia a combinação escolhida como mensagem pronta no WhatsApp. |
+| Início | Vídeo, marca, uma frase e o botão de agendar. |
+| Serviços e valores | Lista de serviços com preço. |
+| Monte a sua unha | Prévia em 3D: 8 modelos, 5 formatos e 8 cores. |
+| Antes e depois | Divisor de arrastar (simulação em 3D). |
+| Horário e local | Dias, horários e mapa do Google. |
+| Redes | Instagram e TikTok. |
+| Agendar | Nome e período, com o pedido pronto no WhatsApp. |
 
-**Direção visual:** fundo azul gelo e texto vinho, sempre discretos. A cor de destaque
-é o esmalte escolhido, que muda no site inteiro. Títulos em Shrikhand, que lembra
-letra pintada com pincel; textos em Hanken Grotesk.
+## Antes de divulgar
+
+Preencha em `src/config/site.ts`: WhatsApp, Instagram, TikTok, endereço, horários
+(hoje "00h às 00h") e preços (hoje "R$ 00"). Com o endereço preenchido, o mapa do
+Google aparece sozinho no lugar do espaço reservado.
+
+**Trocar o vídeo:** substitua os arquivos de `public/video/` mantendo os nomes. Há
+uma versão deitada e uma em pé (`-celular`), cada uma em `.mp4`, `.webm` e uma capa
+`.jpg`.
 
 ## Tecnologias
 
 - **Astro**: gera HTML pronto, com pouco JavaScript.
 - **Tailwind CSS 4**: estilos e tokens de cor e tipografia.
-- **Three.js**: unhas, pincel e materiais em 3D.
-- **GSAP**: sequência de pintura, troca de modelos e animação de rolagem.
+- **Three.js**: unhas e materiais em 3D.
+- **GSAP**: animação da troca de modelos.
 
 ## Como rodar
 
@@ -39,7 +46,7 @@ npm run build    # gera a versão final em dist/
 
 | Quero mudar | Arquivo |
 | --- | --- |
-| WhatsApp e Instagram | `src/config/site.ts` |
+| Contatos, endereço, horários e preços | `src/config/site.ts` |
 | Cores, formatos e modelos | `src/data/catalogo.ts` |
 | Antes e depois | `src/data/resultados.ts` |
 | Textos das seções | `src/components/` |
@@ -53,7 +60,7 @@ src/
   config/       dados do negócio
   data/         listas do catálogo e dos resultados
   lib/          estado compartilhado e contorno da unha
-  lib/tres-d/   malha, luz, materiais, pintura e pincel
+  lib/tres-d/   malha, luz e materiais das unhas
   scripts/      comportamento de cada seção
   components/   HTML de cada seção
 ```

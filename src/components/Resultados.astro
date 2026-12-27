@@ -1,49 +1,41 @@
 ---
-/** Resultados: antes e depois em 3D, sem foto. Arrastar revela a transformação. */
+/** Antes e depois em 3D: arrastar o divisor revela a transformação. */
 import { resultados } from '@/data/resultados';
 ---
 
-<section id="resultados" class="bg-neblina py-20 md:py-24">
+<section id="resultados" class="bg-white py-20 md:py-24">
   <div data-resultados style="--corte:50%">
-    <div class="margem grid items-end gap-x-16 gap-y-8 lg:grid-cols-[1fr_auto]">
-      <h2 class="text-titulo">Arraste e veja a unha mudar</h2>
+    <div class="margem flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+      <h2 class="text-titulo">Antes e depois</h2>
 
       <fieldset class="min-w-0">
-        <legend class="sr-only">Transformação</legend>
-        <div class="flex flex-wrap gap-x-7 gap-y-1">
+        <legend class="sr-only">Serviço mostrado</legend>
+        <div class="flex flex-wrap gap-2">
           {resultados.map(({ id, nome }, i) => (
-            <label class="opcao flex min-h-12 items-center font-semibold text-ameixa has-checked:text-vinho">
+            <label class="opcao">
               <input type="radio" name="resultado" value={id} checked={i === 0} />
-              <span class="border-b-3 border-transparent pb-0.5 [:checked+&]:border-vinho">{nome}</span>
+              <span class="grid min-h-11 place-items-center rounded-full border-2 border-vinho/25 px-4 font-medium transition-colors hover:border-vinho [:checked+&]:border-vinho [:checked+&]:bg-vinho [:checked+&]:text-white">{nome}</span>
             </label>
           ))}
         </div>
       </fieldset>
     </div>
 
-    <div class="relative mt-10 h-[105vw] max-h-[68dvh] min-h-80 overflow-hidden bg-gelo md:h-[35rem]">
+    <div class="relative mt-8 h-[100vw] max-h-[64dvh] min-h-80 overflow-hidden bg-gelo md:h-[34rem]">
       <canvas class="h-full w-full" aria-hidden="true"></canvas>
-      <p class="aviso-3d absolute inset-0 place-items-center p-8 text-center">
-        O antes e depois precisa de 3D, que não abriu neste navegador.
-      </p>
-      <span class="margem pointer-events-none absolute top-5 left-0 font-marca text-2xl">Antes</span>
-      <span class="margem pointer-events-none absolute top-5 right-0 font-marca text-2xl">Depois</span>
+      <p class="aviso-3d absolute inset-0 place-items-center p-8 text-center">Esta parte precisa de 3D, que não abriu neste navegador.</p>
+      <span class="margem pointer-events-none absolute top-5 left-0 text-xl font-semibold">Antes</span>
+      <span class="margem pointer-events-none absolute top-5 right-0 text-xl font-semibold">Depois</span>
 
-      <input data-divisor class="divisor" type="range" min="0" max="100" value="50" aria-label="Divisor entre antes e depois" />
+      <input data-divisor class="divisor" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar o antes e o depois" />
       <div class="linha-divisor pointer-events-none absolute inset-y-0 left-(--corte) w-1 -translate-x-1/2 bg-white">
-        <span class="absolute bottom-8 left-1/2 grid h-16 w-11 -translate-x-1/2 place-items-center rounded-[50%_50%_38%_38%/42%_42%_22%_22%] bg-white">
+        <span class="absolute bottom-8 left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-full bg-white">
           <svg viewBox="0 0 24 24" class="w-6 fill-none stroke-vinho stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
           </svg>
         </span>
       </div>
     </div>
-
-    <div class="margem mt-6 flex flex-wrap justify-between gap-x-12 gap-y-2">
-      {resultados.map(({ id, texto }, i) => (
-        <p data-resultado-texto={id} hidden={i !== 0} class="max-w-[60ch] text-lg">{texto}</p>
-      ))}
-      <p class="text-ameixa">Simulação em 3D, não é foto de cliente.</p>
-    </div>
+    <p class="margem mt-3 text-base text-ameixa">Simulação em 3D</p>
   </div>
 </section>

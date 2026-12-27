@@ -5,15 +5,14 @@
  */
 
 export const esmaltes = [
-  // `letra` é a cor do desenho que contrasta com o esmalte (usada no início).
-  { id: 'cereja', nome: 'Cereja', cor: '#B5122E', letra: '#FFE3E0' },
-  { id: 'goiaba', nome: 'Goiaba', cor: '#F2677A', letra: '#5C0F2B' },
-  { id: 'manteiga', nome: 'Manteiga', cor: '#F4D77E', letra: '#B5122E' },
-  { id: 'pistache', nome: 'Pistache', cor: '#A8BF7A', letra: '#38431A' },
-  { id: 'piscina', nome: 'Piscina', cor: '#4A97C6', letra: '#FFF1C9' },
-  { id: 'vinho', nome: 'Vinho', cor: '#5C0F2B', letra: '#F5B8C0' },
-  { id: 'cafe', nome: 'Café', cor: '#4E2E24', letra: '#F2C7A0' },
-  { id: 'leite', nome: 'Leite', cor: '#F8F1EC', letra: '#B5122E' },
+  { id: 'cereja', nome: 'Cereja', cor: '#B5122E' },
+  { id: 'goiaba', nome: 'Goiaba', cor: '#F2677A' },
+  { id: 'manteiga', nome: 'Manteiga', cor: '#F4D77E' },
+  { id: 'pistache', nome: 'Pistache', cor: '#A8BF7A' },
+  { id: 'piscina', nome: 'Piscina', cor: '#4A97C6' },
+  { id: 'vinho', nome: 'Vinho', cor: '#5C0F2B' },
+  { id: 'cafe', nome: 'Café', cor: '#4E2E24' },
+  { id: 'leite', nome: 'Leite', cor: '#F8F1EC' },
 ] as const;
 
 export const formatos = [
@@ -25,14 +24,14 @@ export const formatos = [
 ] as const;
 
 export const modelos = [
-  { id: 'francesinha', nome: 'Francesinha', texto: 'Base rosada e a ponta na cor que você escolher.' },
-  { id: 'olho-de-gato', nome: 'Olho de gato', texto: 'Esmalte magnético. Gire a mão e a faixa de luz anda junto.' },
-  { id: 'cromada', nome: 'Cromada', texto: 'Pó espelhado polido sobre a cor, com reflexo de metal.' },
-  { id: 'aura', nome: 'Aura', texto: 'Cor esfumada do centro para as bordas, sem linha marcada.' },
-  { id: 'marmore', nome: 'Mármore', texto: 'Veios finos feitos à mão sobre base leitosa.' },
-  { id: 'tartaruga', nome: 'Tartaruga', texto: 'Manchas escuras em camadas, como armação de óculos.' },
-  { id: 'glitter', nome: 'Glitter', texto: 'Flocos encapsulados que piscam conforme o ângulo.' },
-  { id: 'perolas', nome: 'Pérolas', texto: 'Cor lisa com pérolas em relevo acompanhando a cutícula.' },
+  { id: 'francesinha', nome: 'Francesinha' },
+  { id: 'olho-de-gato', nome: 'Olho de gato' },
+  { id: 'cromada', nome: 'Cromada' },
+  { id: 'aura', nome: 'Aura' },
+  { id: 'marmore', nome: 'Mármore' },
+  { id: 'tartaruga', nome: 'Tartaruga' },
+  { id: 'glitter', nome: 'Glitter' },
+  { id: 'perolas', nome: 'Pérolas' },
 ] as const;
 
 export type Esmalte = (typeof esmaltes)[number];

@@ -4,6 +4,7 @@
  * tela, para a página abrir rápido no celular.
  */
 import { iniciarControles } from './controles';
+import { iniciarVideo } from './video';
 
 /** Executa `iniciar` uma única vez, um pouco antes de o elemento aparecer. */
 function aoAproximar(seletor: string, iniciar: (elemento: HTMLElement) => Promise<void>) {
@@ -26,16 +27,10 @@ function aoAproximar(seletor: string, iniciar: (elemento: HTMLElement) => Promis
 }
 
 iniciarControles();
+iniciarVideo();
 
-aoAproximar('[data-inicio]', async (raiz) => {
-  const { iniciarInicio } = await import('./inicio');
-  await iniciarInicio(raiz.querySelector('canvas')!);
-});
-aoAproximar('[data-camadas]', async (raiz) => {
-  (await import('./sobre')).iniciarSobre(raiz);
-});
 aoAproximar('[data-palco]', async (raiz) => {
-  (await import('./catalogo')).iniciarCatalogo(raiz.querySelector('canvas')!);
+  (await import('./modelos')).iniciarModelos(raiz.querySelector('canvas')!);
 });
 aoAproximar('[data-resultados]', async (raiz) => {
   (await import('./resultados')).iniciarResultados(raiz);

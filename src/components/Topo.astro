@@ -1,33 +1,42 @@
 ---
-/** Navegação fixa. No celular os links ficam em um <details>, sem JavaScript. */
+/**
+ * Menu do topo. No computador: marca, links e o botão de agendar.
+ * No celular: marca, botão e um <details> com os links, sem JavaScript.
+ */
 import { site } from '@/config/site';
 
 const links = [
-  { nome: 'Sobre', destino: '#sobre' },
-  { nome: 'Catálogo 3D', destino: '#catalogo' },
+  { nome: 'Valores', destino: '#valores' },
+  { nome: 'Modelos', destino: '#modelos' },
   { nome: 'Resultados', destino: '#resultados' },
+  { nome: 'Onde fica', destino: '#local' },
 ];
 ---
 
-<header class="margem sticky top-0 z-40 flex h-16 items-center justify-between bg-gelo">
-  <a href="#inicio" class="flex min-h-11 items-center font-marca text-2xl">{site.nome}</a>
+<header class="margem sticky top-0 z-40 grid h-18 grid-cols-[1fr_auto] items-center gap-3 bg-gelo md:grid-cols-[1fr_auto_1fr]">
+  <a href="#inicio" class="flex min-h-11 items-center justify-self-start font-marca text-[clamp(1.25rem,6vw,1.5rem)]">{site.nome}</a>
 
-  <nav aria-label="Principal" class="hidden items-center gap-8 md:flex">
+  <nav aria-label="Principal" class="hidden gap-6 md:flex lg:gap-9">
     {links.map(({ nome, destino }) => (
-      <a href={destino} class="flex min-h-11 items-center underline-offset-4 hover:underline">{nome}</a>
+      <a href={destino} class="flex min-h-11 items-center font-medium underline-offset-8 hover:underline">{nome}</a>
     ))}
-    <a href="#agendar" class="flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4">Agendar</a>
   </nav>
 
-  <details data-menu class="group md:hidden">
-    <summary class="flex min-h-11 cursor-pointer list-none items-center font-semibold [&::-webkit-details-marker]:hidden">
-      <span class="group-open:hidden">Menu</span>
-      <span class="hidden group-open:inline">Fechar</span>
-    </summary>
-    <nav aria-label="Principal" class="margem absolute inset-x-0 top-16 grid bg-gelo pt-2 pb-8 shadow-[0_24px_32px_-20px_rgb(58_10_24/0.35)]">
-      {[...links, { nome: 'Agendar', destino: '#agendar' }].map(({ nome, destino }) => (
-        <a href={destino} class="flex min-h-14 items-center font-marca text-3xl">{nome}</a>
-      ))}
-    </nav>
-  </details>
+  <div class="flex items-center gap-2 justify-self-end md:gap-4">
+    <a href="#agendar" class="flex min-h-11 items-center rounded-full bg-vinho px-4 font-semibold text-white focus-visible:outline-vinho sm:px-6">Agendar</a>
+
+    <details data-menu class="group md:hidden">
+      <summary class="grid size-11 cursor-pointer list-none place-items-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
+        <svg viewBox="0 0 24 24" class="w-7 fill-none stroke-current stroke-2" stroke-linecap="round" aria-hidden="true">
+          <path class="group-open:hidden" d="M4 8h16M4 16h16" />
+          <path class="hidden group-open:block" d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </summary>
+      <nav aria-label="Principal" class="margem absolute inset-x-0 top-18 grid bg-gelo pb-6 shadow-[0_24px_32px_-20px_rgb(58_10_24/0.35)]">
+        {links.map(({ nome, destino }) => (
+          <a href={destino} class="flex min-h-14 items-center text-xl font-medium">{nome}</a>
+        ))}
+      </nav>
+    </details>
+  </div>
 </header>

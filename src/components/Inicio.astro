@@ -1,48 +1,36 @@
 ---
 /**
- * ABERTURA INTERATIVA
- * "nails" nas unhas 3D e "Design" em tipografia formam a marca. A versão em SVG
- * vem no HTML e segura o lugar até a cena 3D carregar.
+ * ABERTURA: um vídeo, a marca, uma frase e um botão.
+ * Para usar outro vídeo, troque os arquivos em public/video/ mantendo os nomes.
  */
-import Amostras from './Amostras.astro';
-import { formatos } from '@/data/catalogo';
-import { caminhoSvg } from '@/lib/contorno';
 import { site } from '@/config/site';
+
+// O contrário da regra `deitada` do global.css.
+const emPe = '(max-width: 767px), (max-aspect-ratio: 5/4)';
 ---
 
-<section id="inicio" class="flex min-h-[calc(100dvh-4rem)] flex-col overflow-x-clip pb-10">
-  <h1 class="sr-only">{site.nome}</h1>
+<section id="inicio" class="relative grid min-h-[calc(100svh-4.5rem)] overflow-hidden">
+  <!-- A imagem de capa aparece enquanto o vídeo carrega (ou no lugar dele). -->
+  <picture class="absolute inset-0">
+    <source media={emPe} srcset="/video/capa-celular.jpg" />
+    <img src="/video/capa.jpg" alt="" width="1920" height="1080" fetchpriority="high" class="h-full w-full object-cover object-top deitada:object-right" />
+  </picture>
+  <video data-video class="absolute inset-0 h-full w-full object-cover object-top deitada:object-right" autoplay muted loop playsinline aria-hidden="true">
+    <source media={emPe} src="/video/abertura-celular.webm" type="video/webm" />
+    <source media={emPe} src="/video/abertura-celular.mp4" type="video/mp4" />
+    <source src="/video/abertura.webm" type="video/webm" />
+    <source src="/video/abertura.mp4" type="video/mp4" />
+  </video>
 
-  <div data-inicio class="relative h-[52vw] max-h-[54dvh] min-h-52 flex-1 md:h-auto md:max-h-none md:min-h-80">
-    <div class="estatica margem absolute inset-0 flex items-end gap-[1.2%] pb-4" aria-hidden="true">
-      {formatos.map(({ id, comprimento }, i) => (
-        <svg viewBox={`0 0 100 ${comprimento * 100}`} class="h-auto max-h-full w-[17%] max-w-44">
-          <path d={caminhoSvg(id)} fill="#EDD3CA" />
-          <text x="50" y={comprimento * 100 - 40} text-anchor="middle" font-size="92" fill="#C99C90" class="font-marca">{'nails'[i]}</text>
-        </svg>
-      ))}
-    </div>
-    <canvas
-      class="absolute inset-0 h-full w-full"
-      role="img"
-      aria-label="Cinco unhas em 3D com as letras da palavra nails, que mudam de cor quando você passa o pincel"
-    ></canvas>
+  <div class="margem relative self-start pt-10 deitada:self-center deitada:pt-0 deitada:pb-16">
+    <h1 class="text-[clamp(2.75rem,13.6vw,6.5rem)] deitada:text-[5.6vw] leading-none">{site.nome}</h1>
+    <p class="mt-3 text-xl font-medium md:text-2xl">Suas unhas, com hora marcada.</p>
+    <a href="#agendar" class="botao mt-6 bg-vinho text-lg text-white focus-visible:outline-vinho md:mt-8">Agendar horário</a>
   </div>
 
-  <div class="margem grid items-end gap-x-16 gap-y-8 lg:grid-cols-[auto_minmax(0,30rem)] lg:justify-between">
-    <p aria-hidden="true" class="-ml-[0.04em] font-marca text-[24vw] leading-[0.95] lg:text-[min(16vw,32dvh)]">Design</p>
-
-    <div class="grid gap-6 lg:pb-6">
-      <p data-convite class="min-h-[3.2em] max-w-[46ch] text-lg" aria-live="polite">
-        Escolha um esmalte e monte a sua próxima unha em 3D.
-      </p>
-      <Amostras grupo="inicio" />
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href="#catalogo" class="botao focus-visible:outline-vinho bg-esmalte text-sobre-esmalte">Montar minha unha</a>
-        <button type="button" data-pintar-todas class="min-h-11 cursor-pointer font-semibold underline decoration-2 underline-offset-4">
-          Pintar todas
-        </button>
-      </div>
-    </div>
-  </div>
+  <button type="button" data-pausar aria-label="Pausar vídeo" class="absolute right-4 bottom-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white text-vinho">
+    <svg viewBox="0 0 24 24" class="w-5 fill-current" aria-hidden="true">
+      <path data-icone d="M7 5h3v14H7zM14 5h3v14h-3z" />
+    </svg>
+  </button>
 </section>

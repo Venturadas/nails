@@ -1,20 +1,40 @@
 /**
  * CONFIGURAÇÃO DO NEGÓCIO
  * Tudo que muda de uma empreendedora para outra fica aqui, para ninguém
- * precisar procurar telefone ou link no meio do código.
+ * precisar procurar telefone, horário ou preço no meio do código.
  */
 export const site = {
   nome: 'nailsDesign',
-  descricao:
-    'Pinte, escolha o formato e monte a sua próxima unha em 3D antes de sentar na cadeira.',
+  descricao: 'Estúdio de unhas com hora marcada. Veja os valores, escolha seu modelo e agende.',
 
   // Só números, com código do país e DDD. Exemplo: '5511999999999'.
   // Vazio: o WhatsApp abre com a mensagem pronta e a pessoa escolhe o contato.
   whatsapp: '',
 
-  // Usuário sem @. Vazio: o link do Instagram não aparece no rodapé.
+  // Usuários sem @. Vazio: aparece um espaço reservado, sem link.
   instagram: '',
+  tiktok: '',
+
+  // Endereço como você digitaria no Google Maps.
+  // Exemplo: 'Rua das Flores, 100, Centro, São Paulo'. Vazio: espaço reservado.
+  endereco: '',
 };
+
+/** Horário de funcionamento. Trocar "00h às 00h" pelos horários reais. */
+export const horarios = [
+  { dia: 'Segunda a sexta', hora: '00h às 00h' },
+  { dia: 'Sábado', hora: '00h às 00h' },
+  { dia: 'Domingo', hora: 'Fechado' },
+];
+
+/** Tabela de serviços. Trocar "R$ 00" pelos valores reais. */
+export const servicos = [
+  { nome: 'Esmaltação em gel', preco: 'R$ 00' },
+  { nome: 'Alongamento', preco: 'R$ 00' },
+  { nome: 'Manutenção', preco: 'R$ 00' },
+  { nome: 'Francesinha', preco: 'R$ 00' },
+  { nome: 'Unha decorada', preco: 'R$ 00' },
+];
 
 /** Monta o link do WhatsApp com a mensagem já escrita. */
 export function linkWhatsApp(mensagem: string): string {

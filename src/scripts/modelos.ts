@@ -1,5 +1,5 @@
 /**
- * CENA DO CATÁLOGO
+ * CENA DOS MODELOS
  * Cinco unhas em leque com o modelo, o formato e a cor escolhidos. Arrastar gira
  * a mão; trocar uma opção vira as unhas uma a uma, como quem troca a amostra.
  */
@@ -14,8 +14,9 @@ import { geometriaDaUnha } from '@/lib/tres-d/geometria';
 const TAMANHOS = [0.8, 0.94, 1, 0.94, 0.8];
 const GIRO_MAXIMO = 1.15;
 
-export function iniciarCatalogo(canvas: HTMLCanvasElement) {
+export function iniciarModelos(canvas: HTMLCanvasElement) {
   const leque = new Group();
+  leque.position.x = -0.12; // compensa a perspectiva do giro inicial
   let giroAlvo = -0.22;
   let inclinacaoAlvo = 0;
   let arrastando = false;
