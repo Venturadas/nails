@@ -149,6 +149,11 @@
 [data-cena='indisponivel'] .aviso-3d {
   display: grid;
 }
+/* Sem 3D, some também o que só serve para mexer nele. */
+[data-cena='indisponivel'] :is(.divisor, .linha-divisor),
+#inicio:has([data-cena='indisponivel']) [data-pintar-todas] {
+  display: none;
+}
 
 /* Camadas da unha: --abertura (0 a 1) afasta uma da outra. */
 .pilha {
@@ -173,10 +178,13 @@
   height: 100%;
   margin: 0;
   opacity: 0;
+  /* Sem isto o iPhone ignora o tamanho do pegador logo abaixo. */
+  appearance: none;
   cursor: ew-resize;
   touch-action: pan-y;
 }
 .divisor::-webkit-slider-thumb {
+  appearance: none;
   width: 3.5rem;
   height: 40rem;
 }

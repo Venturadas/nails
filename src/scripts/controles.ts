@@ -40,7 +40,9 @@ function atualizarTela(escolha: Escolha) {
     'modelo-texto': modelo.texto,
   };
   todos<HTMLElement>('[data-mostra]').forEach((alvo) => {
-    alvo.textContent = textos[alvo.dataset.mostra!];
+    // Só escreve se mudou, para o leitor de tela não repetir a mesma frase.
+    const texto = textos[alvo.dataset.mostra!];
+    if (alvo.textContent !== texto) alvo.textContent = texto;
   });
 }
 

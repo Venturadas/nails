@@ -81,7 +81,6 @@ export async function iniciarInicio(canvas: HTMLCanvasElement) {
   /** Pinta uma unha como na vida real: um traço no meio e um em cada lado. */
   function pintarSozinho(indice: number, duracao = 0.95) {
     const { malha, pintura } = unhas[indice];
-    const { cor, letra } = esmalteAtual();
     const { comprimento } = formatos[indice];
     const linha = gsap.timeline();
     unhas[indice].pintada = true;
@@ -104,6 +103,8 @@ export async function iniciarInicio(canvas: HTMLCanvasElement) {
           duration: duracao * 0.2,
           ease: 'power1.inOut',
           onUpdate: () => {
+            // Lido a cada traço: se ela trocar o esmalte no meio, a cor nova já vale.
+            const { cor, letra } = esmalteAtual();
             atual.set(x, passo.s);
             pintura.pincelar(anterior, atual, cor, letra, 0.46);
             anterior.copy(atual);
@@ -112,7 +113,10 @@ export async function iniciarInicio(canvas: HTMLCanvasElement) {
         });
     }
     // Garante que nenhum canto ficou sem cor.
-    return linha.call(() => pintura.cobrir(cor, letra));
+    return linha.call(() => {
+      const { cor, letra } = esmalteAtual();
+      pintura.cobrir(cor, letra);
+    });
   }
 
   // O convite muda junto com a cena: diz quantas unhas ainda estão sem cor.
@@ -147,6 +151,7 @@ export async function iniciarInicio(canvas: HTMLCanvasElement) {
     sequencia.call(() => {
       ocupado = false;
       atualizarConvite();
+      if (mouseNaCena) return; // o pincel já volta a seguir o mouse
       const destino = repouso();
       gsap.to(pincel.grupo.position, { x: destino.x, y: destino.y, z: destino.z, duration: 0.7, ease: 'power3.out' });
     });
@@ -171,6 +176,8 @@ export async function iniciarInicio(canvas: HTMLCanvasElement) {
   canvas.addEventListener('pointermove', (evento) => {
     const acerto = acertar(evento);
     mouseNaCena = true;
+    // Cancela a volta ao repouso, que disputaria o pincel com o mouse.
+    if (!ocupado) gsap.killTweensOf(pincel.grupo.position);
     if (!acerto?.uv) {
       // Fora das unhas o pincel flutua um pouco à frente, sem pintar.
       raio.ray.at((estudio.camera.position.z - 0.5) / -raio.ray.direction.z, alvo);

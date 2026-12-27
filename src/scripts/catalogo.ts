@@ -82,8 +82,9 @@ export function iniciarCatalogo(canvas: HTMLCanvasElement) {
       gsap.killTweensOf(unha.malha.rotation);
       linha
         .to(unha.malha.rotation, { y: Math.PI / 2, duration: 0.18, ease: 'power2.in' }, i * 0.05)
-        .call(() => { vestir(unha, i); unha.malha.rotation.y = -Math.PI / 2; })
-        .to(unha.malha.rotation, { y: 0, duration: 0.55, ease: 'back.out(1.6)' });
+        // '>' cola no passo anterior desta unha; sem ele, uma esperaria a outra.
+        .call(() => { vestir(unha, i); unha.malha.rotation.y = -Math.PI / 2; }, undefined, '>')
+        .to(unha.malha.rotation, { y: 0, duration: 0.55, ease: 'back.out(1.6)' }, '>');
     });
   });
 
@@ -94,12 +95,17 @@ export function iniciarCatalogo(canvas: HTMLCanvasElement) {
     inclinacaoAlvo = limitar(inclinacaoAlvo + y, 0.6);
   };
 
+  // Guardamos a última posição porque o Safari do iPhone não informa movementX no toque.
+  let ultimo = { x: 0, y: 0 };
   canvas.addEventListener('pointerdown', (evento) => {
     arrastando = true;
+    ultimo = { x: evento.clientX, y: evento.clientY };
     canvas.setPointerCapture(evento.pointerId);
   });
   canvas.addEventListener('pointermove', (evento) => {
-    if (arrastando) girar(evento.movementX * 0.009, evento.movementY * 0.005);
+    if (!arrastando) return;
+    girar((evento.clientX - ultimo.x) * 0.009, (evento.clientY - ultimo.y) * 0.005);
+    ultimo = { x: evento.clientX, y: evento.clientY };
   });
   const soltar = () => { arrastando = false; };
   canvas.addEventListener('pointerup', soltar);
