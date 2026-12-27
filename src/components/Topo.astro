@@ -1,0 +1,33 @@
+---
+/** Navegação fixa. No celular os links ficam em um <details>, sem JavaScript. */
+import { site } from '@/config/site';
+
+const links = [
+  { nome: 'Sobre', destino: '#sobre' },
+  { nome: 'Catálogo 3D', destino: '#catalogo' },
+  { nome: 'Resultados', destino: '#resultados' },
+];
+---
+
+<header class="margem sticky top-0 z-40 flex h-16 items-center justify-between bg-gelo">
+  <a href="#inicio" class="flex min-h-11 items-center font-marca text-2xl">{site.nome}</a>
+
+  <nav aria-label="Principal" class="hidden items-center gap-8 md:flex">
+    {links.map(({ nome, destino }) => (
+      <a href={destino} class="flex min-h-11 items-center underline-offset-4 hover:underline">{nome}</a>
+    ))}
+    <a href="#agendar" class="flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4">Agendar</a>
+  </nav>
+
+  <details data-menu class="group md:hidden">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center font-semibold [&::-webkit-details-marker]:hidden">
+      <span class="group-open:hidden">Menu</span>
+      <span class="hidden group-open:inline">Fechar</span>
+    </summary>
+    <nav aria-label="Principal" class="margem absolute inset-x-0 top-16 grid bg-gelo pt-2 pb-8 shadow-[0_24px_32px_-20px_rgb(58_10_24/0.35)]">
+      {[...links, { nome: 'Agendar', destino: '#agendar' }].map(({ nome, destino }) => (
+        <a href={destino} class="flex min-h-14 items-center font-marca text-3xl">{nome}</a>
+      ))}
+    </nav>
+  </details>
+</header>

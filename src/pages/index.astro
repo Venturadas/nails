@@ -1,0 +1,26 @@
+---
+/** Página única: a ordem dos componentes é a ordem das seções. */
+import Base from '@/layouts/Base.astro';
+import Topo from '@/components/Topo.astro';
+import Inicio from '@/components/Inicio.astro';
+import Sobre from '@/components/Sobre.astro';
+import Catalogo from '@/components/Catalogo.astro';
+import Resultados from '@/components/Resultados.astro';
+import Agendar from '@/components/Agendar.astro';
+import Rodape from '@/components/Rodape.astro';
+---
+
+<Base>
+  <Topo />
+  <main id="conteudo">
+    <Inicio />
+    <Sobre />
+    <Catalogo />
+    <Resultados />
+    <Agendar />
+  </main>
+  <Rodape />
+  <script>
+    import '@/scripts/principal';
+  </script>
+</Base>

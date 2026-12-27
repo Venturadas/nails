@@ -1,0 +1,49 @@
+---
+/** Sobre: o jeito de trabalhar, contado pelas quatro camadas de uma unha. */
+import { caminhoSvg, comprimentos } from '@/lib/contorno';
+
+const camadas = [
+  { nome: 'Preparo', texto: 'Cutícula cuidada e lixa no formato combinado. É o que faz o resto durar.' },
+  { nome: 'Base', texto: 'Uma película fina que protege a unha natural e segura a cor.' },
+  { nome: 'Cor e desenho', texto: 'O esmalte, o brilho e a arte que você escolheu, feitos à mão.' },
+  { nome: 'Selante', texto: 'O acabamento que dá o brilho de vidro e fecha a ponta.' },
+];
+const aparencia = [
+  'fill:#E3BFB1',
+  'fill:#FFFFFF;fill-opacity:.72',
+  'fill:var(--esmalte)',
+  'fill:#FFFFFF;fill-opacity:.34;stroke:#FFFFFF;stroke-width:1.5',
+];
+const altura = comprimentos.bailarina * 100;
+---
+
+<section id="sobre" class="margem py-24 md:py-36">
+  <div class="grid gap-x-16 gap-y-14 lg:grid-cols-[1.05fr_1fr]">
+    <div class="lg:pr-8">
+      <h2 class="max-w-[14ch] text-titulo">Desenho bom começa embaixo da cor</h2>
+      <p class="mt-7 max-w-[56ch] text-lg">
+        A nailsDesign é um estúdio de unhas em que o desenho nasce com você. Antes do esmalte vem a
+        conversa: como é a sua rotina, que comprimento combina com ela e o que você quer ver quando
+        olhar para as mãos.
+      </p>
+
+      <ol class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {camadas.map(({ nome, texto }, i) => (
+          <li class="max-w-[38ch]">
+            <h3 class="text-2xl">{i + 1}. {nome}</h3>
+            <p class="mt-1.5 text-ameixa">{texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div data-camadas class="pilha relative min-h-[30rem] lg:min-h-full" aria-hidden="true">
+      {aparencia.map((estilo, n) => (
+        <svg viewBox={`0 0 100 ${altura}`} style={`--n:${n}`}>
+          <path d={caminhoSvg('bailarina')} style={estilo} />
+          {n === 3 && <path d="M17 165C14 115 22 70 32 30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />}
+        </svg>
+      ))}
+    </div>
+  </div>
+</section>
